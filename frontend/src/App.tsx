@@ -5,10 +5,10 @@ import LoginPage from './pages/LoginPage';
 import SignUpPage from './pages/SignUpPage';
 import DashboardPage from './pages/DashboardPage';
 import RunHistoryPage from './pages/RunHistoryPage';
+import LogRunPage from './pages/LogRunPage';
 import RunDetailPage from './pages/RunDetailPage';
 import TrackPage from './pages/TrackPage';
-import ClubsPage from './pages/ClubsPage';
-import ClubDetailPage from './pages/ClubDetailPage';
+import ClubsPage from './pages/ClubsPage';import ClubDetailPage from './pages/ClubDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -56,9 +56,16 @@ export default function App() {
         }
       />
       <Route
-        path="/runs/:id"
+        path="/runs/new"
         element={
           <ProtectedRoute>
+            <LogRunPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/runs/:id"
+        element={          <ProtectedRoute>
             <RunDetailPage />
           </ProtectedRoute>
         }

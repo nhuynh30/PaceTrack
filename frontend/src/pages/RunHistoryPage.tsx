@@ -127,22 +127,29 @@ export default function RunHistoryPage() {
         <main className="flex-1 p-6 max-w-4xl w-full mx-auto pb-24 md:pb-6">
 
           {/* Breadcrumb + CTA */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex items-center gap-1.5 text-sm text-gray-400">
               <button onClick={() => navigate('/dashboard')} className="hover:text-orange-500 transition">← Dashboard</button>
               <span>/</span>
               <span className="font-semibold text-gray-900">Activities</span>
             </div>
-            <button
-              onClick={() => navigate('/track')}
-              className="hidden md:flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 hover:shadow-red-300 hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
-            >
-              ▶ Start Run
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => navigate('/runs/new')}
+                className="rounded-full border border-orange-300 bg-white px-4 py-2.5 text-sm font-bold text-orange-600 hover:bg-orange-50 transition"
+              >
+                + Log Run
+              </button>
+              <button
+                onClick={() => navigate('/track')}
+                className="hidden md:flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 hover:shadow-red-300 hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+              >
+                ▶ Start Run
+              </button>
+            </div>
           </div>
 
-          {/* Stats bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          {/* Stats bar */}          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             {statsLoading
               ? [...Array(4)].map((_, i) => <div key={i} className="h-28 rounded-2xl bg-gray-200 animate-pulse" />)
               : (
